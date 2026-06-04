@@ -21,7 +21,7 @@ export const getProducts = async (req: Request, res: Response) => {
       objectPagination,
       objectSearch
     } = result
-    console.log('newProducts: ', newProducts)
+    // console.log('newProducts: ', newProducts)
     res.status(StatusCodes.OK).json({
       code: 200,
       message: 'Thành công!',
