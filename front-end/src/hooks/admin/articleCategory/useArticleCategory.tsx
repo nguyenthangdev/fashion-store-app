@@ -29,7 +29,7 @@ export const useArticleCategory = () => {
 
   useEffect(() => {
     fetchArticleCategory(urlParams)
-  }, [urlParams.status, urlParams.page, urlParams.keyword, urlParams.sortKey, urlParams.sortValue, urlParams, fetchArticleCategory])
+  }, [urlParams, fetchArticleCategory])
 
   const updateParams = useCallback((params: Partial<AllParams>) => {
     const newParams = new URLSearchParams(searchParams)

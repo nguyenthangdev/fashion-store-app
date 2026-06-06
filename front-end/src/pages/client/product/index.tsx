@@ -6,7 +6,7 @@ import Skeleton from '@mui/material/Skeleton'
 import { FilterSidebar } from '~/components/client/filterSidebar/FilterSidebar'
 import { FaFilter, FaTimes, FaSort } from 'react-icons/fa'
 import { motion, AnimatePresence } from 'framer-motion'
-import { SortDropdown } from '~/components/client/sortDropdown/SortDropdown'
+import SortDropdown from '~/components/client/sortDropdown/SortDropdown'
 import useProduct from '~/hooks/client/product/useProduct'
 
 const CardItemSkeleton = () => (

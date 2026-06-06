@@ -24,7 +24,7 @@ const useProduct = () => {
 
   useEffect(() => {
     fetchProduct(urlParams)
-  }, [urlParams.page, urlParams.keyword, urlParams.sortKey, urlParams.sortValue, urlParams.category, urlParams.color, urlParams.size, urlParams.maxPrice, fetchProduct, urlParams])
+  }, [fetchProduct, urlParams])
 
   // Khóa cuộn trang khi mở filter trên mobile
   useEffect(() => {

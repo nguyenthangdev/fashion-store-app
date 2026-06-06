@@ -1,14 +1,14 @@
+import { memo } from 'react'
 import { FaCheck } from 'react-icons/fa6'
 import type { SortDropdownProps } from '~/interfaces/product.interface'
 import { sortOptions } from '~/utils/constants'
 
-export const SortDropdown = ({
+const SortDropdown = ({
   sortKey,
   sortValue,
   onSortChange,
   isMobile = false
 }: SortDropdownProps) => {
-
   // Tạo một giá trị duy nhất để quản lý state của dropdown
   const currentSortValue = `${sortKey}-${sortValue}`
 
@@ -67,3 +67,4 @@ export const SortDropdown = ({
   )
 }
 
+export default memo(SortDropdown)

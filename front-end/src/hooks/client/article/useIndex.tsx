@@ -18,7 +18,7 @@ const useIndex = () => {
 
   useEffect(() => {
     fetchArticle(urlParams)
-  }, [urlParams.page, urlParams.keyword, urlParams.sortKey, urlParams.sortValue, fetchArticle, urlParams])
+  }, [fetchArticle, urlParams])
 
   // const updateParams = useCallback((params: Partial<AllParams>) => {
   //   const newParams = new URLSearchParams(searchParams)
