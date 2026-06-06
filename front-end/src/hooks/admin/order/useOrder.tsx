@@ -31,7 +31,7 @@ export const useOrder = () => {
 
   useEffect(() => {
     fetchOrders(urlParams)
-  }, [urlParams.status, urlParams.page, urlParams.keyword, urlParams.sortKey, urlParams.sortValue, fetchOrders, urlParams])
+  }, [fetchOrders, urlParams])
 
   const updateParams = useCallback((params: Partial<AllParams>) => {
     const newParams = new URLSearchParams(searchParams)

@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAlertContext } from '~/contexts/alert/AlertContext'
 import { fetchLogoutAPI } from '~/apis/client/auth.api'
@@ -163,11 +163,11 @@ const useHeader = () => {
     sessionStorage.setItem('closeTopHeader', 'true')
   }
 
-  const handleSearchTermChange = (newTerm: string) => {
+  const handleSearchTermChange = useCallback((newTerm: string) => {
     setSearchTerm(newTerm)
-  }
+  }, [])
 
-  const handleSearchSubmit = () => {
+  const handleSearchSubmit = useCallback(() => {
     setSuggestions([])
     setIsMobileSearchOpen(false) // Đóng search overlay khi submit
 
@@ -186,7 +186,7 @@ const useHeader = () => {
     } else {
       setSearchParams(newParams)
     }
-  }
+  }, [navigate, searchParams, searchTerm, setSearchParams])
 
   const handleShowMore = () => {
     setVisibleCount(prevCount => prevCount + 4)

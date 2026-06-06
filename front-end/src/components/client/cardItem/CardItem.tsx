@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { FaStar } from 'react-icons/fa' // Import icon sao
 import type { ProductInfoInterface } from '~/interfaces/product.interface'
-
+import { memo } from 'react'
 type CardItemProps = {
   item: ProductInfoInterface
 }
@@ -95,4 +95,4 @@ const CardItem = ({ item }: CardItemProps) => {
   )
 }
 
-export default CardItem
+export default memo(CardItem)

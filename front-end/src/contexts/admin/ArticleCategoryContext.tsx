@@ -2,7 +2,7 @@
 /* eslint-disable react-refresh/only-export-components */
 /* eslint-disable no-unused-vars */
 import { createContext, useContext, useReducer, useCallback, useEffect } from 'react'
-import { initialState, articleCategoryReducer } from '~/reducers/admin/articleCategory'
+import { initialState, articleCategoryReducer } from '~/reducers/admin/articleCategoryReducer'
 import type { ArticleCategoryActions, ArticleCategoryAPIResponse, ArticleCategoryStates } from '~/interfaces/articleCategory.interface'
 import { useAuth } from '~/contexts/admin/AuthContext'
 import type { AllParams } from '~/interfaces/helper.interface'

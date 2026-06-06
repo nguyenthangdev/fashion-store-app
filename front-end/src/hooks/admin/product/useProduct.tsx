@@ -29,7 +29,7 @@ export const useProduct = () => {
 
   useEffect(() => {
     fetchProduct(urlParams)
-  }, [urlParams.status, urlParams.page, urlParams.keyword, urlParams.sortKey, urlParams.sortValue, urlParams, fetchProduct])
+  }, [urlParams, fetchProduct])
 
   const updateParams = useCallback((params: Partial<AllParams>) => {
     const newParams = new URLSearchParams(searchParams)

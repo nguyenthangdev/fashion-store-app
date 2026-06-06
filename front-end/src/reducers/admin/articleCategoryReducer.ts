@@ -17,8 +17,7 @@ export const initialState: ArticleCategoryStates = {
   sortKey: '',
   sortValue: '',
   loading: false,
-  allArticleCategories: [],
-  date: ''
+  allArticleCategories: []
 }
 
 export function articleCategoryReducer(
@@ -30,8 +29,6 @@ export function articleCategoryReducer(
       return { ...stateArticleCategory, loading: actionArticleCategory.payload }
     case 'SET_DATA':
       return { ...stateArticleCategory, ...actionArticleCategory.payload }
-    case 'RESET':
-      return initialState
     default:
       return stateArticleCategory
   }

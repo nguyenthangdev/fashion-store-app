@@ -28,7 +28,7 @@ export const useProductTrash = () => {
 
   useEffect(() => {
     fetchProductTrash(urlParams)
-  }, [urlParams.page, urlParams.keyword, urlParams.sortKey, urlParams.sortValue, urlParams, fetchProductTrash])
+  }, [urlParams, fetchProductTrash])
 
   const updateParams = useCallback((params: Partial<AllParams>) => {
     const newParams = new URLSearchParams(searchParams)

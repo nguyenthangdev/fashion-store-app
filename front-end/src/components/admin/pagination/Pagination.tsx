@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars */
+import { useMemo } from 'react'
 import { PiGreaterThan } from 'react-icons/pi'
 import { PiLessThan } from 'react-icons/pi'
 import type { PaginationInterface } from '~/interfaces/helper.interface'
@@ -12,40 +13,39 @@ interface Props {
 }
 
 const Pagination = ({ pagination, handlePagination, handlePaginationPrevious, handlePaginationNext, items }: Props) => {
-  const getPages = () => {
-    if (pagination) {
-      const pages: (number | string)[] = []
+  const getPages = useMemo(() => {
+    if (!pagination) return []
 
-      // luôn có trang đầu
-      pages.push(1)
+    const pages: (number | string)[] = []
 
-      // hiển thị "..." nếu currentPage > 4
-      if (pagination.currentPage > 3) {
-        pages.push('...')
-      }
+    // luôn có trang đầu
+    pages.push(1)
 
-      // tính các trang xung quanh currentPage (tối đa 4 trang)
-      const start = Math.max(2, pagination.currentPage - 1)
-      const end = Math.min(pagination.totalPage - 1, pagination.currentPage + 1)
-
-      for (let i = start; i <= end; i++) {
-        pages.push(i)
-      }
-
-      // hiển thị "..." nếu còn xa trang cuối
-      if (pagination.currentPage < pagination.totalPage - 2) {
-        pages.push('...')
-      }
-
-      // luôn có trang cuối (nếu > 1)
-      if (pagination.totalPage > 1) {
-        pages.push(pagination.totalPage)
-      }
-      return pages
-    } else {
-      return []
+    // hiển thị "..." nếu currentPage > 4
+    if (pagination.currentPage > 3) {
+      pages.push('...')
     }
-  }
+
+    // tính các trang xung quanh currentPage (tối đa 4 trang)
+    const start = Math.max(2, pagination.currentPage - 1)
+    const end = Math.min(pagination.totalPage - 1, pagination.currentPage + 1)
+
+    for (let i = start; i <= end; i++) {
+      pages.push(i)
+    }
+
+    // hiển thị "..." nếu còn xa trang cuối
+    if (pagination.currentPage < pagination.totalPage - 2) {
+      pages.push('...')
+    }
+
+    // luôn có trang cuối (nếu > 1)
+    if (pagination.totalPage > 1) {
+      pages.push(pagination.totalPage)
+    }
+    return pages
+  }, [pagination])
+
   const startIndex = pagination ? (pagination.currentPage - 1) * pagination.limitItems : 0
   const endIndex = pagination ? Math.min(pagination.currentPage * pagination.limitItems, pagination.totalItems) : 0
 
@@ -65,7 +65,7 @@ const Pagination = ({ pagination, handlePagination, handlePaginationPrevious, ha
                 <PiLessThan />
               </button>
             </li>
-            {getPages().map((page, index) =>
+            {getPages.map((page, index) =>
               typeof page === 'number' ? (
                 <button
                   key={index}

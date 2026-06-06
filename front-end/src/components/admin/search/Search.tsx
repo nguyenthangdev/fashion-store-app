@@ -1,5 +1,5 @@
 import { IoSearchOutline } from 'react-icons/io5'
-
+import { memo } from 'react'
 /* eslint-disable no-unused-vars */
 interface Props {
     keyword: string,
@@ -39,4 +39,4 @@ const Search = ({ keyword, handleChangeKeyword, handleSearch }: Props) => {
   )
 }
 
-export default Search
+export default memo(Search)
